@@ -1,0 +1,316 @@
+/* ======================================================
+   GLOBAL
+====================================================== */
+.login-page {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: url("../images/Bc.jpeg") no-repeat center center fixed;
+    background-size: cover;
+    color: #cce5ff;
+}
+
+.index-page {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: url("../images/Bc3.jpeg") no-repeat center center fixed;
+    background-size: cover;
+    color: #cce5ff;
+}
+
+.logopkbm {
+    width: 130px;
+}
+
+.lock-image img {
+    width: 200px;
+    opacity: 0.9;
+}
+.flash-wrapper {
+    
+    max-width: 500px;
+}
+
+.flash {
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.flash.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.flash.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.flash.info {
+    background-color: #cce5ff;
+    color: #004085;
+    border: 1px solid #b8daff;
+}
+
+/* Flash messages */
+.flash {
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+.flash.success { background: rgba(0, 150, 0, 0.75); color: #fff; }
+.flash.error   { background: rgba(200, 0, 0, 0.75); color: #fff; }
+
+/* Footer */
+footer {
+    margin-top: auto;
+    margin-bottom: 15px;
+    text-align: center;
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+}
+
+/* ======================================================
+   LOGIN PAGE
+====================================================== */
+.login-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.login-page .title {
+    text-align: center;
+    color: white;
+    margin-bottom: 25px;
+}
+.login-page .title h1 {
+    font-weight: 600;
+    margin: 0;
+    font-size: 28px;
+}
+.login-page .title p {
+    font-weight: 300;
+    font-size: 15px;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+.login-page .form-box {
+   background: rgba(3, 3, 3, 0.473);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 25px 35px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    color: white;
+    width: 340px;
+}
+.login-page .form-box h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+/* Input */
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 15px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+/* Role choice */
+.role-choice {
+    text-align: left;
+    margin: 12px 0 18px;
+    font-size: 14px;
+}
+.role-choice label { cursor: pointer; }
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #0066ff, #00cc88);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* ======================================================
+   INDEX PAGE
+====================================================== */
+.topbar {
+    width: 100%;
+    padding: 12px 25px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    z-index: 1000;
+    font-weight: 500;
+}
+
+.logo { width: 120px; margin-top: 50px; }
+
+.topbar a.btn-logout {
+    margin-left: 15px;
+    margin-right: 40px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0066ff, #00cc88);
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: transform 0.2s ease;
+}
+.topbar a.btn-logout:hover { transform: scale(1.05); }
+
+/* Judul */
+.index-page .title {
+    margin-top: 10px;
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+.index-page .title h1 {
+    font-weight: 600;
+    margin: 0;
+    font-size: 28px;
+}
+.index-page .title p {
+    font-weight: 300;
+    font-size: 15px;
+    opacity: 0.9;
+    margin-top: 8px;
+}
+
+/* Konten utama */
+.index-page .content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+/* Box Enkripsi & Dekripsi */
+.box {
+    background: rgba(3, 3, 3, 0.473);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 25px 30px;
+    width: 300px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    color: white;
+    text-align: center;
+}
+.box h2 {
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+/* Result Panel */
+.result-panel {
+    margin: 40px auto;
+    padding: 25px;
+    width: 520px;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+}
+.result-panel h3 { margin-bottom: 12px; }
+.result-panel .actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 18px 0;
+}
+.result-panel .btn {
+    padding: 10px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+.result-panel .btn.primary {
+    background: linear-gradient(135deg, #0066ff, #00cc88);
+    color: white;
+}
+.result-panel .btn.wa {
+    background: #25d366;
+    color: white;
+}
+
+/* ======================================================
+   DROPDOWN & WHATSAPP BUTTON
+====================================================== */
+form select {
+    padding: 10px 15px;
+    border: 2px solid #4CAF50;
+    border-radius: 12px;
+    font-size: 14px;
+    margin-right: 10px;
+    outline: none;
+    background: #fff;
+    transition: 0.3s;
+}
+form select:hover {
+    border-color: #45a049;
+    background: #f9fff9;
+}
+
+.btn.wa {
+    background: #25d366;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn.wa:hover {
+    background: #1ebe57;
+    transform: scale(1.05);
+}

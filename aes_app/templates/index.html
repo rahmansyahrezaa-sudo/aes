@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Implementasi AES</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body class="index-page">
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <strong>🔒 PKBM Mesra</strong>
+        </div>
+        <div class="topbar-right">
+            <span>👤 {{ username|default('Pengguna') }}</span>
+            <a class="btn-logout" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <!-- Logo + Title -->
+    <img src="{{ url_for('static', filename='images/pkbm.png') }}" alt="Logo Kampus" class="logo">
+
+    <div class="title">
+        <h1>Implementasi Algoritma AES</h1>
+        <p>Pengamanan Data Siswa PKBM Mesra</p>
+    </div>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrapper">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Konten utama -->
+    <div class="content">
+        <!-- Box Enkripsi -->
+        <div class="box enkripsi">
+            <h2>🔐 Enkripsi File pd PKBM Mesra</h2>
+            <form method="post" action="{{ url_for('encrypt') }}" enctype="multipart/form-data">
+                <input type="file" name="file" required><br>
+                <input type="text" name="key" placeholder="Masukkan Kunci" required><br>
+                <button type="submit">ENKRIP</button>
+            </form>
+        </div>
+
+        <!-- Gambar tengah -->
+        <div class="lock-image">
+            <img src="{{ url_for('static', filename='images/lock.png') }}" alt="Gembok">
+        </div>
+
+        <!-- Box Dekripsi -->
+        <div class="box dekripsi">
+            <h2>🗝️ Dekripsi File pd PKBM Mesra</h2>
+            <form method="post" action="{{ url_for('decrypt') }}" enctype="multipart/form-data">
+                <input type="file" name="file" required><br>
+                <input type="text" name="key" placeholder="Masukkan Kunci" required><br>
+                <button type="submit">DEKRIP</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Panel hasil -->
+    {% if download_url %}
+    <div class="result-panel">
+        <h3>✅ Berhasil {{ 'Enkripsi' if result_type=='encrypt' else 'Dekripsi' }}</h3>
+        <p>File: <strong>{{ filename }}</strong></p>
+
+       <!-- Input nama + nomor WA tutor lain -->
+{% if session['role'] == 'kepsek' %}
+<div class="extra-wa">
+    <label class="block mb-2 font-semibold text-gray-700">
+        Tambah Tutor Lain (opsional)
+    </label>
+    <div class="flex flex-col gap-2">
+        <input type="text" id="extra_name" class="px-3 py-2 rounded-lg border border-gray-300" placeholder="Nama Tutor">
+        <input type="text" id="extra_number" class="px-3 py-2 rounded-lg border border-gray-300" placeholder="08xxxxxxxxxx">
+        <button type="button" onclick="updateWALink()" class="px-4 py-2 bg-green-600 text-white rounded-lg shadow hover:bg-green-700">
+            Tambah ke Pilihan WA
+        </button>
+    </div>
+</div>
+{% endif %}
+
+        <div class="actions">
+            <a class="btn primary" href="{{ download_url }}">⬇️ Download</a>
+            
+            <form method="get" action="">
+                <select id="wa_select" onchange="updateWaSelect(this)">
+                    <option value="">-- Pilih Tutor --</option>
+                    {% for w in wa_links %}
+                      <option value="{{ w.link }}">{{ w.nama }} ({{ w.nomor }})</option>
+                    {% endfor %}
+                </select>
+                <a id="btn-wa" class="btn wa" href="#" target="_blank" rel="noopener" style="display:none;">
+                    📲 Kirim via WhatsApp
+                </a>
+            </form>
+        </div>
+
+        <p class="hint">Tombol WhatsApp akan membuka chat dengan pesan berisi tautan unduhan.</p>
+    </div>
+    {% endif %}
+
+  <!-- Script WA -->
+<script>
+function updateWaSelect(select) {
+    let btn = document.getElementById("btn-wa");
+    if (select.value) {
+        btn.href = select.value;
+        btn.style.display = "inline-block";
+    } else {
+        btn.style.display = "none";
+    }
+}
+
+function updateWALink() {
+    const nama = document.getElementById("extra_name").value.trim();
+    const nomor = document.getElementById("extra_number").value.trim();
+
+    if (!nama || !nomor) {
+        alert("Masukkan nama dan nomor WA tutor lain terlebih dahulu.");
+        return;
+    }
+
+    const filename = "{{ filename }}";
+    const downloadUrl = "{{ download_url|safe }}";
+    const absUrl = window.location.origin + downloadUrl;
+
+    const waText = `Halo ${nama}, ini file (${filename}), silakan unduh:\n${absUrl}`;
+    const waLink = "https://wa.me/62" + nomor.replace(/^0+/, "") + "?text=" + encodeURIComponent(waText);
+
+    // Tambahkan ke dropdown
+    const select = document.getElementById("wa_select");
+    const option = document.createElement("option");
+    option.value = waLink;
+    option.text = nama + " (" + nomor + ")";
+    select.appendChild(option);
+
+    // Pilih otomatis opsi baru
+    select.value = waLink;
+    updateWaSelect(select);
+
+    alert("Tutor berhasil ditambahkan ke pilihan WhatsApp!");
+}
+</script>
+
+    <!-- Footer -->
+    <footer>
+        <p>Oleh:<br>
+        Rahmansyah Reza • Shakila Zahara • Windhy Leira Anggriani<br>
+        Nazwa Fatika Lubis • Marsanda Salsabila Ramadani • Sella Aprilia</p>
+    </footer>
+
+</body>
+</html>
